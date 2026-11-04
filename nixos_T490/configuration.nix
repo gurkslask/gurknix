@@ -18,14 +18,16 @@
       ../modules/nixos/packages.nix
       # ../modules/nixos/niri.nix
       ../modules/nixos/displaylink.nix
+      ../modules/nixos/virt.nix
+
     ];
     
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  # boot.kernelParams = [ "mem_sleep_default=s2idle" ];
   boot.kernelParams = [ "mem_sleep_default=s2idle" ];
-  # boot.kernelParams = [ "mem_sleep_default=deep" ];
 
   # Borg
   services.myborg = {
@@ -42,7 +44,7 @@
   
   #Bluetooth
   hardware.bluetooth.enable = true;
-  hardware.bluetooth.powerOnBoot = true;
+  hardware.bluetooth.powerOnBoot = false;
   
 
   # Steam
@@ -107,7 +109,7 @@
   # Disable touchpad while typing
   # Enable the X11 windowing system.
   # services.xserver.enable = true;
-  services.xserver.videoDrivers = [ "displaylink" "modesetting" ];
+  # services.xserver.videoDrivers = [ "displaylink" "modesetting" ];
 
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager = {
