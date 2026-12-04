@@ -5,7 +5,7 @@
     powertop
 
     # Remmina for mstsc remote desktop
-    # remmina
+    remmina
 
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     neovim
@@ -138,6 +138,19 @@
     # Rust
     rustc
     cargo
+
+    obs-studio
+
+    # Obsidian
+    obsidian
+    # telegram
+    telegram-desktop
+
+    # Arduino
+    arduino-ide
+
+    # heroic
+    heroic
 
   ];
 }

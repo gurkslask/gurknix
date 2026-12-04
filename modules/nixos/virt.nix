@@ -4,8 +4,6 @@
   # Aktivera libvirtd-demonen som sköter de virtuella maskinerna
   virtualisation.libvirtd = {
     enable = true;
-    # Aktiverar TPM (behövs t.ex. om du vill testa Windows 11 i framtiden)
-    qemu.ovmf.enable = true;
   };
 
   # Aktivera Virt-manager (det grafiska gränssnittet)

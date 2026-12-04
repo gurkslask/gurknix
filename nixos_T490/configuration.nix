@@ -19,6 +19,8 @@
       # ../modules/nixos/niri.nix
       ../modules/nixos/displaylink.nix
       ../modules/nixos/virt.nix
+      ../modules/nixos/kde-tiling.nix
+      ../modules/nixos/nix-gc.nix
 
     ];
     
@@ -29,13 +31,19 @@
   # boot.kernelParams = [ "mem_sleep_default=s2idle" ];
   boot.kernelParams = [ "mem_sleep_default=s2idle" ];
 
+  # Swapdevice
+  swapDevices = [
+    { device = "/dev/disk/by-uuid/3ed1ebe9-d02c-4778-9d54-f43aac197831"; }
+  ];
+  boot.resumeDevice = "/dev/disk/by-uuid/3ed1ebe9-d02c-4778-9d54-f43aac197831";
+  # systemd.sleep.settings.Sleep = "HibernateDelaySec=15min";
   # Borg
   services.myborg = {
     enable = true;
     repoPath = "ssh://kagg@kagg-server/mnt/vg0-filer/backup"; 
   };
 
-  services.mydisplaylink.enable = false;
+  services.mydisplaylink.enable = true;
 
   # Frigate
   services.myfrigate = {
